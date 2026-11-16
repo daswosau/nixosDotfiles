@@ -7,77 +7,69 @@
 
 	environment.systemPackages = with pkgs; [
 		
-        #               DEVELOPMENT TOOLS, DEPENDENCIES AND LIBRARIES
- 		wget curl
+        ###               DEVELOPMENT TOOLS, DEPENDENCIES AND LIBRARIES
+
+		# web-related cli programs
+ 		wget curl avahi
+		# packaging and compressing cli tools
 		unzip unrar ripgrep
-		uv
-		file
-		git
-		gcc gnumake gdb cmake
+		# building tools and compilers
+		meson ninja pkgconf
+		# JAVA-related
 		scenebuilder maven libGL
-		glibc
-		openssl
+		# C-related
+		gcc gnumake gdb cmake glibc
+		# JS-related
 		nodejs
-		pciutils
-		xrandr
-		meson ninja
+		# PYTHON-related
+		python3 uv
+		# dependencies/gnome
+		cava zenity gnome-themes-extra nautilus-python
+		###                  TOOLS AND UTILITIES
 
-		pkgconf
-		cava
-		zenity
-		rclone
-		wineWow64Packages.full
-		gnome-themes-extra
-
-		#gobject-introspection
-		#ffmpegthumbnailer
-
-		#                  TOOLS AND UTILITIES
-		neovim
-		nautilus-python
-		(python3.withPackages (ps: with ps; [
-			pygobject3
-			pillow
-			mutagen
-		]))
-		htop
-		timeshift
-		gparted
-		gnome-tweaks
-		fastfetch
-		winetricks
-		protontricks
+		# wine
+		wineWow64Packages.full winetricks protontricks
+		# cli file-browsing
+		file rclone
+		# other cli tools
+		xrandr pciutils neovim git ollama fastfetch htop
+		# virtual machine stuff
 		qemu
 		qemu_kvm
 		qemu-utils
 		virtiofsd
-		ollama
-		avahi
-			
-		#                  APPLICATIONS
+		###                  APPLICATIONS
+
+		# browsers
 		brave firefox
+		# internet contact
 		discord
+		# music-related
 		vlc puddletag
-		lutris steam-run steamcmd
-		vscodium jetbrains.idea postman alpaca github-desktop virt-manager beekeeper-studio opencode
-		pinta krita upscayl davinci-resolve audacity obs-studio subtitleedit
-		onlyoffice-desktopeditors obsidian foliate
-		qbittorrent nicotine-plus syncthing
-		mission-center gsmartcontrol
-		kiwix kiwix-tools
-
-		#				  WRAPPED APPLICATIONS
-		(claude-desktop.packages.${stdenv.hostPlatform.system}.claude-desktop.override {
-			nodePackages = { inherit (pkgs) asar; };
-		})
-
 		(pkgs.spotify.overrideAttrs (oldAttrs: {
 			postInstall = (oldAttrs.postInstall or "") + ''
 			wrapProgram $out/bin/spotify --set NIXOS_OZONE_WL "0"
 			'';
 		}))
-
+		# gaming
+		lutris steam-run steamcmd
 		rimsort.packages.${pkgs.stdenv.hostPlatform.system}.default
+		# development (IDEs)
+		vscodium jetbrains.idea postman alpaca github-desktop virt-manager beekeeper-studio opencode
+		(claude-desktop.packages.${stdenv.hostPlatform.system}.claude-desktop.override {
+			nodePackages = { inherit (pkgs) asar; };
+		})
+		# graphics
+		pinta krita upscayl davinci-resolve audacity obs-studio subtitleedit
+		# note-taking and office work
+		onlyoffice-desktopeditors obsidian foliate
+		# torrent and file transfer
+		qbittorrent nicotine-plus syncthing
+		# monitoring & management
+		mission-center gsmartcontrol gparted timeshift gnome-tweaks
+
+		kiwix kiwix-tools
+
 
 		
 
