@@ -1,4 +1,4 @@
-{ config, lib, pkgs, claude-desktop, rimsort, ... }:
+{ config, lib, pkgs, claude-desktop, rimsort,  zen-browser, ... }:
 
 {
     nixpkgs.config.allowUnfree = true;
@@ -10,21 +10,18 @@
         #               DEVELOPMENT TOOLS, DEPENDENCIES AND LIBRARIES
  		wget curl
 		unzip unrar ripgrep
-		fd
 		uv
 		file
 		git
 		gcc gnumake gdb cmake
-		openjdk21 scenebuilder maven libGL
-		docker
+		scenebuilder maven libGL
 		glibc
 		openssl
 		nodejs
-		pnpm
 		pciutils
 		xrandr
-		meson
-		ninja
+		meson ninja
+
 		pkgconf
 		cava
 		zenity
@@ -32,13 +29,8 @@
 		wineWow64Packages.full
 		gnome-themes-extra
 
-		adwaita-icon-theme
-		gobject-introspection
-  		gtk3
-		gettext
-		ffmpegthumbnailer
-		glib
-		ftp
+		#gobject-introspection
+		#ffmpegthumbnailer
 
 		#                  TOOLS AND UTILITIES
 		neovim
@@ -67,11 +59,12 @@
 		discord
 		vlc puddletag
 		lutris steam-run steamcmd
-		vscode jetbrains.idea postman alpaca github-desktop virt-manager beekeeper-studio
+		vscodium jetbrains.idea postman alpaca github-desktop virt-manager beekeeper-studio opencode
 		pinta krita upscayl davinci-resolve audacity obs-studio subtitleedit
 		onlyoffice-desktopeditors obsidian foliate
 		qbittorrent nicotine-plus syncthing
 		mission-center gsmartcontrol
+		kiwix kiwix-tools
 
 		#				  WRAPPED APPLICATIONS
 		(claude-desktop.packages.${stdenv.hostPlatform.system}.claude-desktop.override {
@@ -85,6 +78,8 @@
 		}))
 
 		rimsort.packages.${pkgs.stdenv.hostPlatform.system}.default
+
+		
 
  	];
 
@@ -147,6 +142,7 @@
 	];
 
 	virtualisation = {
+		docker.enable = true;
 		libvirtd.enable = true;
 		spiceUSBRedirection.enable = true;
 	};

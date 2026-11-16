@@ -24,13 +24,21 @@
     };
     # rimsort
     rimsort.url = "github:RimSort/RimSort";
+    # zen browser
+    nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
+    brave = {
+      url = "git+https://codeberg.org/buckley310/brave-browser-nix?ref=main";
+      inputs.nixpkgs-unstable.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, claude-desktop, wsf, flake-utils, rimsort }: {
+  outputs = { self, nixpkgs, nixpkgs-unstable, claude-desktop,  wsf, flake-utils, rimsort, brave }: {
     nixosConfigurations.dwsthinkpad = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit claude-desktop rimsort; };
-      modules = [ ./configuration.nix # input modules 
+      modules = [ 
+        brave.nixosModules.default
+        ./configuration.nix # input modules 
 
         #home-manager.nixosModules.home-manager {
         #  home-manager.useGlobalPkgs = true;

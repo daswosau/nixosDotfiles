@@ -13,14 +13,17 @@
 
   ##		BOOTLOADER
 
-	boot.loader.grub = {
-		enable = true;
-		device = "nodev";
-		efiSupport = true;
-		useOSProber = true;
-		splashImage = ./resources/lenovoboot.png;
-		timeout = 3;
 
+	boot.loader = {
+		timeout = 3;
+		grub = {
+			enable = true;
+			device = "nodev";
+			efiSupport = true;
+			useOSProber = true;
+			splashImage = ./resources/lenovoboot.png;
+			
+		};
 	};
 	boot.loader.efi.canTouchEfiVariables = true;
 
@@ -77,7 +80,7 @@
 
  	users.users.daswosau = {
  		isNormalUser = true;
- 		extraGroups = [ "wheel" "networkmanager" "video" "libvirtd"]; # Enable ‘sudo’ for the user
+ 		extraGroups = [ "wheel" "networkmanager" "video" "libvirtd" "docker"]; # Enable ‘sudo’ for the user
 		shell = pkgs.fish;
 	};
 
@@ -118,11 +121,11 @@
   ##		FILL-UP COUNTER
 	
 	nix.gc = {
-	automatic = true;
-	dates = "weekly";
-	options = "--delete-older-than 14d";
+		automatic = true;
+		dates = "weekly";
+		options = "--delete-older-than 14d";
 	};
-	nix.optimise.automatic = true;
+	nix.settings.auto-optimise-store = true;
 	boot.loader.grub.configurationLimit = 10;
 
   ##		ETC
