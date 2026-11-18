@@ -41,9 +41,9 @@
 		###                  APPLICATIONS
 
 		# browsers
-		brave firefox
+		brave firefox kiwix kiwix-tools
 		# internet contact
-		discord
+		discord signal-desktop session-desktop
 		# music-related
 		vlc puddletag
 		(pkgs.spotify.overrideAttrs (oldAttrs: {
@@ -69,7 +69,7 @@
 		# monitoring & management
 		mission-center gsmartcontrol gparted timeshift gnome-tweaks
 
-		kiwix kiwix-tools
+		
 
 
 		

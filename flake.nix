@@ -23,15 +23,18 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # rimsort
-    rimsort.url = "github:RimSort/RimSort";
-    # zen browser
-    nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
+    rimsort = { 
+      url = "github:RimSort/RimSort";
+    };
+    # brave
     brave = {
       url = "git+https://codeberg.org/buckley310/brave-browser-nix?ref=main";
-      inputs.nixpkgs-unstable.follows = "nixpkgs";
+      inputs.follows = "nixpkgs";
     };
     # opencode
-    opencode.url = "github:dan-online/opencode-nix";
+    opencode = {
+      url = "github:dan-online/opencode-nix";
+    };
   };
 
   outputs = { self, nixpkgs, nixpkgs-unstable, claude-desktop,  wsf, flake-utils, rimsort, brave, opencode }: {
