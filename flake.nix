@@ -30,12 +30,23 @@
       url = "git+https://codeberg.org/buckley310/brave-browser-nix?ref=main";
       inputs.nixpkgs-unstable.follows = "nixpkgs";
     };
+    # opencode
+    opencode.url = "github:dan-online/opencode-nix";
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, claude-desktop,  wsf, flake-utils, rimsort, brave }: {
+  outputs = { self, nixpkgs, nixpkgs-unstable, claude-desktop,  wsf, flake-utils, rimsort, brave, opencode }: {
+    devShells.x86_64-linux.default = let
+      pkgs = import nixpkgs {
+        system = "x86_64-linux";
+        overlays = [ opencode.overlays.default ];
+      };
+    in pkgs.mkShell {
+      packages = [ pkgs.opencode ];
+    };
     nixosConfigurations.dwsthinkpad = nixpkgs.lib.nixosSystem {
+      
       system = "x86_64-linux";
-      specialArgs = { inherit claude-desktop rimsort; };
+      specialArgs = { inherit claude-desktop rimsort opencode; };
       modules = [ 
         brave.nixosModules.default
         ./configuration.nix # input modules 
@@ -50,7 +61,6 @@
           programs.wsf.enable = true; 
         }
 
-        
       ];
     };
   };
