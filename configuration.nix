@@ -8,6 +8,7 @@
 	imports = [ 
 		./hardwareConfig/storage.nix
 		./packages.nix
+		./packages/brave-link.nix
 		
 	];
 
