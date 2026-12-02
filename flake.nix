@@ -29,7 +29,7 @@
     # brave
     brave = {
       url = "git+https://codeberg.org/buckley310/brave-browser-nix?ref=main";
-      inputs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs"; // TODO - remove this flake, brave is back in nixpkgs
     };
     # opencode
     opencode = {
@@ -37,7 +37,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, claude-desktop,  wsf, flake-utils, rimsort, brave, opencode }: {
+  outputs = { self, nixpkgs, claude-desktop,  wsf, flake-utils, rimsort, brave, opencode }: {
     devShells.x86_64-linux.default = let
       pkgs = import nixpkgs {
         system = "x86_64-linux";

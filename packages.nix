@@ -24,7 +24,7 @@
 		# PYTHON-related
 		python3 uv
 		# dependencies/gnome
-		cava zenity gnome-themes-extra nautilus-python
+		cava zenity gnome-themes-extra nautilus-python 
 		###                  TOOLS AND UTILITIES
 
 		# wine

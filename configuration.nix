@@ -7,6 +7,7 @@
 {
 	imports = [ 
 		./hardwareConfig/storage.nix
+		./hardwareConfig/monitor.nix
 		./packages.nix
 		./packages/brave-link.nix
 		
