@@ -26,18 +26,14 @@
     rimsort = { 
       url = "github:RimSort/RimSort";
     };
-    # brave
-    brave = {
-      url = "git+https://codeberg.org/buckley310/brave-browser-nix?ref=main";
-      inputs.nixpkgs.follows = "nixpkgs"; // TODO - remove this flake, brave is back in nixpkgs
-    };
+
     # opencode
     opencode = {
       url = "github:dan-online/opencode-nix";
     };
   };
 
-  outputs = { self, nixpkgs, claude-desktop,  wsf, flake-utils, rimsort, brave, opencode }: {
+  outputs = { self, nixpkgs, claude-desktop,  wsf, flake-utils, rimsort, opencode }: {
     devShells.x86_64-linux.default = let
       pkgs = import nixpkgs {
         system = "x86_64-linux";
@@ -51,7 +47,6 @@
       system = "x86_64-linux";
       specialArgs = { inherit claude-desktop rimsort opencode; };
       modules = [ 
-        brave.nixosModules.default
         ./configuration.nix # input modules 
 
         #home-manager.nixosModules.home-manager {
