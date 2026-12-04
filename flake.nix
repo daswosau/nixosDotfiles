@@ -31,9 +31,15 @@
     opencode = {
       url = "github:dan-online/opencode-nix";
     };
+
+    #spicetify
+    spicetify-nix = {
+      url = "github:Gerg-L/spicetify-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, claude-desktop,  wsf, flake-utils, rimsort, opencode }: {
+  outputs = { self, nixpkgs, claude-desktop,  wsf, flake-utils, rimsort, opencode, spicetify-nix }: {
     devShells.x86_64-linux.default = let
       pkgs = import nixpkgs {
         system = "x86_64-linux";
@@ -45,8 +51,9 @@
     nixosConfigurations.dwsthinkpad = nixpkgs.lib.nixosSystem {
       
       system = "x86_64-linux";
-      specialArgs = { inherit claude-desktop rimsort opencode; };
+      specialArgs = { inherit claude-desktop rimsort opencode spicetify-nix; };
       modules = [ 
+        spicetify-nix.nixosModules.default
         ./configuration.nix # input modules 
 
         #home-manager.nixosModules.home-manager {

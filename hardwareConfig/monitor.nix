@@ -11,6 +11,6 @@
 
   # 2. Tell the kernel to override DP-1's EDID with 75hz.bin
   boot.kernelParams = [
-    "drm.edid_firmware=HDMI-A-1:../resources/75hz.bin"
+    "drm.edid_firmware=HDMI-A-1:edid/75hz.bin"
   ];
 }

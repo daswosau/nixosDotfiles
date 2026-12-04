@@ -1,4 +1,4 @@
-{ config, lib, pkgs, claude-desktop, rimsort,  opencode, ... }:
+{ config, lib, pkgs, claude-desktop, rimsort,  opencode, spicetify-nix, ... }:
 
 {
     nixpkgs.config.allowUnfree = true;
@@ -41,16 +41,16 @@
 		###                  APPLICATIONS
 
 		# browsers
-		brave firefox kiwix kiwix-tools
+		brave firefox librewolf kiwix kiwix-tools
 		# internet contact
 		discord signal-desktop session-desktop
 		# music-related
 		vlc puddletag
-		(pkgs.spotify.overrideAttrs (oldAttrs: {
-			postInstall = (oldAttrs.postInstall or "") + ''
-			wrapProgram $out/bin/spotify --set NIXOS_OZONE_WL "0"
-			'';
-		}))
+		#(pkgs.spotify.overrideAttrs (oldAttrs: {
+		#	postInstall = (oldAttrs.postInstall or "") + ''
+		#	wrapProgram $out/bin/spotify --set NIXOS_OZONE_WL "0"
+		#	'';
+		#}))
 		# gaming
 		lutris steam-run steamcmd
 		rimsort.packages.${pkgs.stdenv.hostPlatform.system}.default
@@ -102,6 +102,24 @@
 		};
 		virt-manager = {
 			enable = true;
+		};
+		spicetify =
+			let
+				spicePkgs = spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+			in
+			{
+				enable = true;
+				enabledExtensions = with spicePkgs.extensions; [
+					adblockify
+					hidePodcasts
+					fullAppDisplay
+				];
+				# keeps your Ozone/Wayland workaround
+				spotifyPackage = pkgs.spotify.overrideAttrs (oldAttrs: {
+					postInstall = (oldAttrs.postInstall or "") + ''
+						wrapProgram $out/bin/spotify --set NIXOS_OZONE_WL "0"
+					'';
+				});
 		};
 	};
 
