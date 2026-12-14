@@ -35,11 +35,7 @@
   };
 
   outputs = { self, nixpkgs, claude-desktop,  wsf, flake-utils, rimsort, spicetify-nix }: {
-    devShells.x86_64-linux.default = let
-      pkgs = import nixpkgs {
-        system = "x86_64-linux";
-      };
-
+    
     nixosConfigurations.dwsthinkpad = nixpkgs.lib.nixosSystem {
       
       system = "x86_64-linux";

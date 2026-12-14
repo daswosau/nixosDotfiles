@@ -57,11 +57,10 @@
 		lutris steam-run steamcmd #epic-games-launcher 
 		rimsort.packages.${pkgs.stdenv.hostPlatform.system}.default
 		# development (IDEs)
-		vscodium jetbrains.idea postman alpaca github-desktop virt-manager beekeeper-studio opencode opencode-desktop
+		vscodium jetbrains.idea postman alpaca github-desktop virt-manager beekeeper-studio opencode #opencode-desktop
 		(claude-desktop.packages.${stdenv.hostPlatform.system}.claude-desktop.override {
 			nodePackages = { inherit (pkgs) asar; };
 		})
-		opencode.packages.${pkgs.stdenv.hostPlatform.system}.default
 		# graphics
 		pinta krita upscayl davinci-resolve audacity obs-studio subtitleedit
 		# note-taking and office work
