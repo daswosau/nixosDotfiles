@@ -1,7 +1,9 @@
-{ config, lib, pkgs, claude-desktop, rimsort,  opencode, spicetify-nix, ... }:
+{ config, lib, pkgs, claude-desktop, rimsort, spicetify-nix, ... }:
 
 {
+	#### TODO - Update to 26.11. Last push prior to switch to 26.11: 2026 Dec. 14
     nixpkgs.config.allowUnfree = true;
+	environment.sessionVariables.XDG_DATA_DIRS = [ "${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}" ];
 	services.flatpak.enable = false;
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
@@ -24,7 +26,7 @@
 		# PYTHON-related
 		python3 uv
 		# dependencies/gnome
-		cava zenity gnome-themes-extra nautilus-python 
+		cava zenity gnome-themes-extra nautilus-python gnomeExtensions.gtk4-desktop-icons-ng-ding
 		###                  TOOLS AND UTILITIES
 
 		# wine
@@ -32,7 +34,7 @@
 		# cli file-browsing
 		file rclone
 		# other cli tools
-		xrandr pciutils neovim git ollama fastfetch htop
+		xrandr pciutils neovim git ollama fastfetch htop edid-decode
 		# virtual machine stuff
 		qemu
 		qemu_kvm
@@ -52,10 +54,10 @@
 		#	'';
 		#}))
 		# gaming
-		lutris steam-run steamcmd
+		lutris steam-run steamcmd #epic-games-launcher 
 		rimsort.packages.${pkgs.stdenv.hostPlatform.system}.default
 		# development (IDEs)
-		vscodium jetbrains.idea postman alpaca github-desktop virt-manager beekeeper-studio 
+		vscodium jetbrains.idea postman alpaca github-desktop virt-manager beekeeper-studio opencode opencode-desktop
 		(claude-desktop.packages.${stdenv.hostPlatform.system}.claude-desktop.override {
 			nodePackages = { inherit (pkgs) asar; };
 		})
@@ -82,7 +84,10 @@
 		nix-ld.libraries = with pkgs; [
 			# Add any missing dynamic libraries for unpackaged programs
 			# here, NOT in environment.systemPackages
-		];
+			# JavaFX natives (Maven openjfx jars)
+			gtk3 glib gdk-pixbuf pango cairo freetype fontconfig libGL
+			libx11 libxext libxrender libxtst libxi libxxf86vm libxrandr
+		]; # thanks claude I'm not touching this 
 
 		steam = {
 			enable = true;
@@ -121,6 +126,10 @@
 					'';
 				});
 		};
+		kdeconnect = {
+			enable = true;
+			package = pkgs.gnomeExtensions.gsconnect;
+		};
 	};
 
     programs.dconf.profiles.user.databases = [{
@@ -150,7 +159,11 @@
 		lato
 		corefonts
 		vista-fonts
+		dejavu_fonts
+		noto-fonts
+		liberation_ttf
 	];
+	fonts.fontconfig.enable = true;
 
 	virtualisation = {
 		docker.enable = true;

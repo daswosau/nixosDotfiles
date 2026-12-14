@@ -154,20 +154,27 @@
 
 	xdg.portal = {
 		enable = true;
-		extraPortals = [ pkgs.xdg-desktop-portal-gnome ]; # or gtk, depending on your environment
+		extraPortals = [ pkgs.xdg-desktop-portal-gnome ];
 	};
 
 	services.vsftpd = {
 		enable = true;
-		localUsers = true;      # Allow local system users to log in
-		writeEnable = true;     # Allow file upload/modification
-		# Optional: configure passive mode port ranges
+		localUsers = true;
+		writeEnable = true;
+		chrootlocalUser = true;
+		userlistEnable = true;
+		userlistDeny = false;
+		userlist = [ "ftpuser" ];
+		forceLocalLoginsSSL = true;
+		forceLocalDataSSL = true;
+		rsaCertFile = "/var/lib/vsftpd/cert.pem";
 		extraConfig = ''
-		pasv_min_port=30000
-		pasv_max_port=31000
+			pasv_min_port=30000
+			pasv_max_port=31000
 		'';
 	};
 
+	services.openssh.enable = true;
 	networking.firewall.allowedTCPPorts = [ 21 ];
 	networking.firewall.allowedTCPPortRanges = [
 		{ from = 30000; to = 31000; }
