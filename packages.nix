@@ -1,7 +1,7 @@
 { config, lib, pkgs, claude-desktop, rimsort, spicetify-nix, ... }:
 
 {
-	#### TODO - Update to 26.11. Last push prior to switch to 26.11: 2026 Dec. 14
+	#### Last push prior to switch to 26.11: 2026 Dec. 14
     nixpkgs.config.allowUnfree = true;
 	environment.sessionVariables.XDG_DATA_DIRS = [ "${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}" ];
 	services.flatpak.enable = false;
@@ -45,7 +45,7 @@
 		# browsers
 		brave firefox librewolf kiwix kiwix-tools
 		# internet contact
-		discord signal-desktop session-desktop
+		vesktop signal-desktop
 		# music-related
 		vlc puddletag
 		#(pkgs.spotify.overrideAttrs (oldAttrs: {
@@ -57,12 +57,12 @@
 		lutris steam-run steamcmd #epic-games-launcher 
 		rimsort.packages.${pkgs.stdenv.hostPlatform.system}.default
 		# development (IDEs)
-		vscodium jetbrains.idea postman alpaca github-desktop virt-manager beekeeper-studio opencode #opencode-desktop
+		vscodium jetbrains.idea postman alpaca github-desktop virt-manager beekeeper-studio opencode opencode-desktop
 		(claude-desktop.packages.${stdenv.hostPlatform.system}.claude-desktop.override {
 			nodePackages = { inherit (pkgs) asar; };
 		})
 		# graphics
-		pinta krita upscayl davinci-resolve audacity obs-studio subtitleedit
+		pinta krita upscayl davinci-resolve audacity obs-studio #subtitleedit
 		# note-taking and office work
 		onlyoffice-desktopeditors obsidian foliate
 		# torrent and file transfer
@@ -135,6 +135,7 @@
 		settings = {
 			"org/gnome/shell" = {
 				disable-user-extensions = false;
+				disable-extension-version-validation = true;
 				enabled-extensions = [
 				"middle-click-expose@bitboxer.codeberg.org"
 				"scroll-workspaces@gfxmonk.net"
